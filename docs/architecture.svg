@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <defs>
+    <style>
+      .box { fill:#ffffff; stroke:#1f2937; stroke-width:2; rx:14; }
+      .title { font:700 25px Arial, sans-serif; fill:#111827; }
+      .label { font:600 18px Arial, sans-serif; fill:#111827; }
+      .small { font:15px Arial, sans-serif; fill:#4b5563; }
+      .arrow { stroke:#4b5563; stroke-width:3; fill:none; marker-end:url(#arrow); }
+      .section { fill:#f3f4f6; stroke:#d1d5db; stroke-width:2; rx:18; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#4b5563"/>
+    </marker>
+  </defs>
+
+  <rect x="25" y="25" width="1150" height="670" class="section"/>
+  <text x="60" y="70" class="title">Packet Analyzer — Python DPI Pipeline</text>
+  <text x="60" y="98" class="small">PCAP ingestion → flow-aware inspection → classification/rules → filtered PCAP + report</text>
+
+  <rect x="70" y="160" width="190" height="110" class="box"/>
+  <text x="165" y="200" text-anchor="middle" class="label">PCAP Reader</text>
+  <text x="165" y="228" text-anchor="middle" class="small">Endian detection</text>
+  <text x="165" y="250" text-anchor="middle" class="small">Packet iteration</text>
+
+  <rect x="330" y="140" width="230" height="150" class="box"/>
+  <text x="445" y="180" text-anchor="middle" class="label">Load Balancers</text>
+  <text x="445" y="208" text-anchor="middle" class="small">5-tuple hashing</text>
+  <text x="445" y="232" text-anchor="middle" class="small">Flow affinity</text>
+  <text x="445" y="256" text-anchor="middle" class="small">LB 0 … N</text>
+
+  <rect x="630" y="120" width="250" height="190" class="box"/>
+  <text x="755" y="160" text-anchor="middle" class="label">Fast Path Workers</text>
+  <text x="755" y="190" text-anchor="middle" class="small">Ethernet / IPv4</text>
+  <text x="755" y="214" text-anchor="middle" class="small">TCP / UDP</text>
+  <text x="755" y="238" text-anchor="middle" class="small">TLS SNI / HTTP Host</text>
+  <text x="755" y="262" text-anchor="middle" class="small">DNS / QUIC heuristics</text>
+  <text x="755" y="286" text-anchor="middle" class="small">Flow tracking</text>
+
+  <rect x="950" y="150" width="170" height="130" class="box"/>
+  <text x="1035" y="190" text-anchor="middle" class="label">Rule Manager</text>
+  <text x="1035" y="218" text-anchor="middle" class="small">IP / app / domain</text>
+  <text x="1035" y="242" text-anchor="middle" class="small">Port / wildcard</text>
+  <text x="1035" y="266" text-anchor="middle" class="small">Allow / drop</text>
+
+  <rect x="360" y="420" width="240" height="120" class="box"/>
+  <text x="480" y="462" text-anchor="middle" class="label">Output Writer</text>
+  <text x="480" y="490" text-anchor="middle" class="small">Filtered PCAP</text>
+  <text x="480" y="514" text-anchor="middle" class="small">Preserved packet bytes</text>
+
+  <rect x="690" y="400" width="250" height="160" class="box"/>
+  <text x="815" y="440" text-anchor="middle" class="label">Processing Report</text>
+  <text x="815" y="468" text-anchor="middle" class="small">Packets / bytes</text>
+  <text x="815" y="492" text-anchor="middle" class="small">Forwarded / dropped</text>
+  <text x="815" y="516" text-anchor="middle" class="small">Thread statistics</text>
+  <text x="815" y="540" text-anchor="middle" class="small">Application breakdown</text>
+
+  <rect x="990" y="400" width="150" height="160" class="box"/>
+  <text x="1065" y="440" text-anchor="middle" class="label">Detected</text>
+  <text x="1065" y="466" text-anchor="middle" class="label">Domains</text>
+  <text x="1065" y="502" text-anchor="middle" class="small">SNI / Host</text>
+  <text x="1065" y="526" text-anchor="middle" class="small">→ application</text>
+
+  <path d="M260 215 L330 215" class="arrow"/>
+  <path d="M560 215 L630 215" class="arrow"/>
+  <path d="M880 215 L950 215" class="arrow"/>
+  <path d="M755 310 L755 370 L600 450" class="arrow"/>
+  <path d="M755 310 L815 400" class="arrow"/>
+  <path d="M880 215 L1040 400" class="arrow"/>
+  <path d="M600 480 L690 480" class="arrow"/>
+
+  <text x="75" y="625" class="small">Design note: the worker pipeline is intentionally kept close to the original C++ project while using Python queues and threads.</text>
+  <text x="75" y="650" class="small">Python threads are useful for the pipeline structure and I/O, but CPU-bound scaling is limited by the GIL.</text>
+</svg>

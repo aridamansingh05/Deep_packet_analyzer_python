@@ -1,0 +1,28 @@
+DPI ENGINE v2.0 (Python) | LBs=2 FPs/LB=2 Total FPs=4
+
+[RuleManager] Blocked app: YouTube
+[Reader] Done reading 2 packets
+
+PROCESSING REPORT
+Total Packets: 2
+Total Bytes: 259
+TCP Packets: 2
+UDP Packets: 0
+Forwarded: 1
+Dropped: 1
+
+THREAD STATISTICS
+LB0 dispatched: 1
+LB1 dispatched: 1
+FP0 processed: 1
+FP1 processed: 0
+FP2 processed: 0
+FP3 processed: 1
+
+APPLICATION BREAKDOWN
+YouTube                1  50.0%
+Google                 1  50.0%
+
+[Detected Domains/SNIs]
+  - www.google.com -> Google
+  - www.youtube.com -> YouTube

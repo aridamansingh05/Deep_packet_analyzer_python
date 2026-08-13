@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "packet-analyzer-python"
+version = "1.0.0"
+description = "A Python deep-packet-inspection and PCAP traffic analyzer."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Aridaman Singh" }]
+keywords = ["packet-analysis", "deep-packet-inspection", "pcap", "network-security", "cybersecurity", "traffic-analysis"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: System :: Networking :: Monitoring",
+  "Topic :: Security",
+]
+dependencies = []
+
+[project.scripts]
+packet-analyzer = "main:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["dpi*"]
